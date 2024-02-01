@@ -22,7 +22,7 @@
   },
   "homepage": "https://github.com/betrybe/sd-0x-exercise-tryber-calendar#readme",
   "devDependencies": {
-    "cypress": "^12.13.0",
+    "cypress": "^13.6.4",
     "cypress-layout-inspector": "^1.7.0",
     "cypress-multi-reporters": "^1.6.3",
     "cypress-real-events": "^1.8.1",
