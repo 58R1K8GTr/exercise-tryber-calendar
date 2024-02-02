@@ -100,13 +100,13 @@ for (let indexLi = 0; indexLi < ulDaysHTML.children.length; indexLi += 1) {
 
 const myTasks = document.querySelectorAll('.my-tasks div');
 
-let selectedClass = false;
-
 function addElementClassSelected(event) {
-  selectedClass = !selectedClass;
-  (selectedClass)
-    ? event.target.className = 'selected'
-    : event.target.className = 'task'
+  const selectedClass = document.querySelector('.selected');
+  if (!selectedClass) {
+    event.target.classList.add('selected');
+  } else {
+    event.target.classList.remove('selected');
+  }
 }
 
 for (let indexTask = 0; indexTask < myTasks.length; indexTask += 1 ) {
@@ -117,15 +117,16 @@ for (let indexTask = 0; indexTask < myTasks.length; indexTask += 1 ) {
 function addColorToLi(event) {
   const selected = document.querySelector('.selected');
   if (!event.target.classList.contains('colored')) {
-    event.target.style.color = selected.style.backgroundColor
-    event.target.classList.add('colored')
+    event.target.style.color = selected.style.backgroundColor;
+    event.target.classList.add('colored');
   } else {
-    event.target.style.color = 'rgb(119,119,119)'
+    event.target.style.color = 'rgb(119,119,119)';
     event.target.classList.remove('colored');
   }
 }
 
 for (let indexLi = 0; indexLi < ulDaysHTML.children.length; indexLi += 1) {
   const elementLi = ulDaysHTML.children[indexLi];
-  elementLi.addEventListener('click', addColorToLi)
+  elementLi.addEventListener('click', addColorToLi);
 }
+
