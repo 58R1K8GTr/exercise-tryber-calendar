@@ -130,3 +130,25 @@ for (let indexLi = 0; indexLi < ulDaysHTML.children.length; indexLi += 1) {
   elementLi.addEventListener('click', addColorToLi);
 }
 
+const addButton = document.querySelector('#btn-add');
+const taskInput = document.querySelector('#task-input');
+const ulTaskList = document.querySelector('#task-list');
+
+function addAppointments() {
+  const li = document.createElement('li');
+  if (!taskInput.value) {
+    alert('sem valor')
+  } else {
+    li.innerText = taskInput.value;
+    ulTaskList.appendChild(li);
+  }
+}
+
+function verifyKeyAndAddAppointments(event) {
+  if (event.key === 'Enter') {
+    addAppointments();
+  }
+}
+
+addButton.addEventListener('click', addAppointments);
+taskInput.addEventListener('keydown', verifyKeyAndAddAppointments);
