@@ -83,3 +83,17 @@ function changeTextFridays() {
 }
 
 buttonFridays.addEventListener('click', changeTextFridays);
+
+function zoomIn(event) {
+  event.target.style.fontSize = '30px';
+}
+
+function zoomOut(event) {
+  event.target.style.fontSize = '20px';
+}
+
+for (let indexLi = 0; indexLi < ulDaysHTML.children.length; indexLi += 1) {
+  const elementLi = ulDaysHTML.children[indexLi];
+  elementLi.addEventListener('mouseover', zoomIn);
+  elementLi.addEventListener('mouseleave', zoomOut);
+}
