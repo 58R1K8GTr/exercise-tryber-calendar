@@ -57,3 +57,29 @@ function colorizeHolidays() {
 }
 
 buttonHolidays.addEventListener('click', colorizeHolidays);
+
+const buttonFridays = document.getElementById('btn-friday');
+
+let activeTextFridays = false;
+let valuesElements = [];
+
+function changeTextFridays() {
+  activeTextFridays = !activeTextFridays;
+  const elementsLiFridays = document.getElementsByClassName('friday');
+  for (let indexFriday = 0; indexFriday < elementsLiFridays.length; indexFriday++) {
+    const elementLi = elementsLiFridays[indexFriday];
+    if (activeTextFridays) {
+      valuesElements.push(elementLi.innerText);
+      elementLi.innerText = 'Matrix';
+      elementLi.style.color = 'green';
+    } else {
+      elementLi.innerText = valuesElements[indexFriday];
+      elementLi.style.color = 'rgb(102, 102, 102)';
+    }
+  }
+  if (!activeTextFridays) {
+    valuesElements = [];
+  }
+}
+
+buttonFridays.addEventListener('click', changeTextFridays);
