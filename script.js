@@ -19,6 +19,7 @@ const decemberDaysList = [29, 30, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
 // Escreva seu código abaixo.
 
 const ulDaysHTML = document.getElementById('days');
+const body = document.querySelector('body');
 
 function addDays() {
   for (let indexDay = 0; indexDay < decemberDaysList.length; indexDay += 1) {
@@ -37,3 +38,22 @@ function addDays() {
 }
 
 addDays();
+
+const buttonHolidays = document.getElementById('btn-holiday');
+
+let active = false;
+
+function colorizeHolidays() {
+  active = !active;
+  const elementsLiHolidays = document.getElementsByClassName('holiday');
+  for (let indexHoliday = 0; indexHoliday < elementsLiHolidays.length; indexHoliday++) {
+    const elementLi = elementsLiHolidays[indexHoliday];
+    if (active) {
+      elementLi.style.backgroundColor = 'green';
+    } else {
+      elementLi.style.backgroundColor = 'rgb(238,238,238)';
+    }
+  }
+}
+
+buttonHolidays.addEventListener('click', colorizeHolidays);
