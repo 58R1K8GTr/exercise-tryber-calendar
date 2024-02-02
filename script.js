@@ -97,3 +97,35 @@ for (let indexLi = 0; indexLi < ulDaysHTML.children.length; indexLi += 1) {
   elementLi.addEventListener('mouseover', zoomIn);
   elementLi.addEventListener('mouseleave', zoomOut);
 }
+
+const myTasks = document.querySelectorAll('.my-tasks div');
+
+let selectedClass = false;
+
+function addElementClassSelected(event) {
+  selectedClass = !selectedClass;
+  (selectedClass)
+    ? event.target.className = 'selected'
+    : event.target.className = 'task'
+}
+
+for (let indexTask = 0; indexTask < myTasks.length; indexTask += 1 ) {
+  const elementDivTask = myTasks[indexTask];
+  elementDivTask.addEventListener('click', addElementClassSelected);
+}
+
+function addColorToLi(event) {
+  const selected = document.querySelector('.selected');
+  if (!event.target.classList.contains('colored')) {
+    event.target.style.color = selected.style.backgroundColor
+    event.target.classList.add('colored')
+  } else {
+    event.target.style.color = 'rgb(119,119,119)'
+    event.target.classList.remove('colored');
+  }
+}
+
+for (let indexLi = 0; indexLi < ulDaysHTML.children.length; indexLi += 1) {
+  const elementLi = ulDaysHTML.children[indexLi];
+  elementLi.addEventListener('click', addColorToLi)
+}
