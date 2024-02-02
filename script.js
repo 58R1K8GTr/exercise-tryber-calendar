@@ -1,6 +1,5 @@
-
 const createDaysOfTheWeek = () => {
-  const weekDays = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado']
+  const weekDays = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
   const weekDaysList = document.querySelector('.week-days');
 
   for (let index = 0; index < weekDays.length; index += 1) {
@@ -9,27 +8,29 @@ const createDaysOfTheWeek = () => {
     dayListItem.innerHTML = days;
 
     weekDaysList.appendChild(dayListItem);
-  };
-}
+  }
+};
 
 createDaysOfTheWeek();
 
-const decemberDaysList = [29, 30, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31];
+const decemberDaysList = [
+  29, 30, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+  17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
+];
 
 // Escreva seu código abaixo.
 
 const ulDaysHTML = document.getElementById('days');
-const body = document.querySelector('body');
 
 function addDays() {
   for (let indexDay = 0; indexDay < decemberDaysList.length; indexDay += 1) {
     const day = decemberDaysList[indexDay];
     const elementLi = document.createElement('li');
     elementLi.classList.add('day');
-    if (day === 24 || day === 25 || day == 31) {
+    if ([24, 25, 31].includes(day)) {
       elementLi.classList.add('holiday');
     }
-    if (day === 4 || day === 11 || day === 18 || day === 25){
+    if ([4, 11, 18, 25].includes(day)) {
       elementLi.classList.add('friday');
     }
     elementLi.innerText = day;
@@ -46,7 +47,7 @@ let active = false;
 function colorizeHolidays() {
   active = !active;
   const elementsLiHolidays = document.getElementsByClassName('holiday');
-  for (let indexHoliday = 0; indexHoliday < elementsLiHolidays.length; indexHoliday++) {
+  for (let indexHoliday = 0; indexHoliday < elementsLiHolidays.length; indexHoliday += 1) {
     const elementLi = elementsLiHolidays[indexHoliday];
     if (active) {
       elementLi.style.backgroundColor = 'green';
@@ -66,7 +67,7 @@ let valuesElements = [];
 function changeTextFridays() {
   activeTextFridays = !activeTextFridays;
   const elementsLiFridays = document.getElementsByClassName('friday');
-  for (let indexFriday = 0; indexFriday < elementsLiFridays.length; indexFriday++) {
+  for (let indexFriday = 0; indexFriday < elementsLiFridays.length; indexFriday += 1) {
     const elementLi = elementsLiFridays[indexFriday];
     if (activeTextFridays) {
       valuesElements.push(elementLi.innerText);
@@ -109,7 +110,7 @@ function addElementClassSelected(event) {
   }
 }
 
-for (let indexTask = 0; indexTask < myTasks.length; indexTask += 1 ) {
+for (let indexTask = 0; indexTask < myTasks.length; indexTask += 1) {
   const elementDivTask = myTasks[indexTask];
   elementDivTask.addEventListener('click', addElementClassSelected);
 }
@@ -137,7 +138,7 @@ const ulTaskList = document.querySelector('#task-list');
 function addAppointments() {
   const li = document.createElement('li');
   if (!taskInput.value) {
-    alert('sem valor')
+    alert('sem valor');
   } else {
     li.innerText = taskInput.value;
     ulTaskList.appendChild(li);
